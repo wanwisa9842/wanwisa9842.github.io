@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fffaf6">
+  <title>Wanwisa · Portfolio</title>
+  <meta name="description" content="วาดสักรูป แล้วมารู้จักดรีม คนชอบเล่นเกม วาดรูป และเขียนนิยาย">
+  <link rel="icon" href="assets/cat.svg">
+  <link rel="preload" as="image" href="assets/meadow.png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="profile.js"></script>
+  <script defer src="language.js"></script>
+  <script defer src="app.js"></script>
+  <link rel="stylesheet" href="sketch.css">
+  <script defer src="sketch.js"></script>
+  <script defer src="pencil.js"></script>
+  <script defer src="desk.js"></script>
+</head>
+<body class="drawing">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="eye" viewBox="0 0 24 18"><path fill="currentColor" d="M0 7h2V5h2V3h3V1h10v2h3v2h2v2h2v4h-2v2h-2v2h-3v2H7v-2H4v-2H2v-2H0Z"/><path fill="#fff" d="M2 8h2V6h2V5h2V3h8v2h2v1h2v2h2v2h-2v2h-2v1h-2v2H8v-2H6v-1H4v-2H2Z"/><path fill="currentColor" d="M9 4h6v2h2v6h-2v2H9v-2H7V6h2Z"/><path fill="#fff" d="M9 6h3v3H9Z"/></symbol>
+  <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.67 22.61c.58.1.79-.25.79-.56v-2.16c-3.24.7-3.92-1.37-3.92-1.37-.53-1.34-1.3-1.7-1.3-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.03 1.77 2.7 1.26 3.37.97.1-.75.4-1.26.74-1.55-2.58-.29-5.29-1.29-5.29-5.74 0-1.27.45-2.31 1.2-3.12-.12-.3-.52-1.48.11-3.08 0 0 .98-.31 3.2 1.19a11.13 11.13 0 0 1 5.82 0c2.21-1.5 3.19-1.19 3.19-1.19.64 1.6.24 2.78.12 3.08a4.5 4.5 0 0 1 1.19 3.12c0 4.46-2.72 5.44-5.31 5.73.42.36.79 1.07.79 2.16v3.17c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+  <symbol id="arrow" viewBox="0 0 20 20"><path d="M9 2h2v11h2v-2h2V9h2v4h-2v2h-2v2h-2v2H9v-2H7v-2H5v-2H3V9h2v2h2v2h2z" fill="currentColor"/></symbol>
+  <symbol id="out" viewBox="0 0 20 20"><path fill="currentColor" d="M5 3h12v12h-3V8h-2v2h-2v2H8v2H6v2H4v2H2v-4h2v-2h2v-2h2V8h2V6H5z"/></symbol>
+  <symbol id="mail" viewBox="0 0 22 18"><path fill="currentColor" fill-rule="evenodd" d="M0 1h22v16H0zm4 2v2h2v2h2v2h6V7h2V5h2V3zm-2 3v9h18V6h-2v2h-2v2h-2v1H8v-1H6V8H4V6z"/></symbol>
+  <symbol id="heart" viewBox="0 0 15 13"><path fill="#322144" d="M2 0h4v1h1v1h1V1h1V0h4v1h1v1h1v4h-1v1h-1v1h-1v1h-1v1h-1v1H9v1H8v1H7v-1H6v-1H5v-1H4V9H3V8H2V7H1V6H0V2h1V1h1Z"/><path fill="#ff72ab" d="M2 1h4v1h1v1h1V2h1V1h4v1h1v4h-1v1h-1v1h-1v1h-1v1H9v1H8v1H7v-1H6v-1H5V9H4V8H3V7H2V6H1V2h1Z"/><path fill="#fff" d="M2 3h1V2h2v1H3v2H2Z"/></symbol>
+  <symbol id="folder" viewBox="0 0 24 20"><path d="M1 1h8l3 3h10v13H2V4Z" fill="#ffac53" stroke="#322144" stroke-width="1.6" stroke-linejoin="round"/><path d="M1 6h22l-2 13H3Z" fill="#ffda68" stroke="#322144" stroke-width="1.6" stroke-linejoin="round"/><path d="M3 8h18" stroke="#fff4bc" stroke-width="1.5"/><path d="M11 10h2v2h2v2h-2v2h-2v-2H9v-2h2Z" fill="#fff"/></symbol>
+</svg>
+<section id="entry" aria-labelledby="prompt">
+  <div class="book">
+    <div class="titlebar">
+      <span><img src="assets/cat.svg" width="30" alt=""><span data-name></span>'s Sketchbook</span>
+      <span aria-hidden="true"><svg><use href="#heart"/></svg><svg><use href="#heart"/></svg><svg><use href="#heart"/></svg></span>
+    </div>
+    <div class="sheet">
+      <h2 id="prompt"><i></i>วาดสักรูป<i></i></h2>
+      <p id="hint" role="status">วาดอะไรก็ได้ แล้วมาดูกันว่ารูปของคุณจะไปอยู่ตรงไหน</p>
+      <div class="paper">
+        <canvas id="pad" tabindex="0" aria-label="กระดานวาดรูป ใช้เมาส์หรือนิ้วลาก หรือกด Space เพื่อเริ่มและหยุดวาดด้วยปุ่มลูกศร"></canvas>
+        <span id="aim" hidden></span>
+        <div class="guide" aria-hidden="true">
+          <svg viewBox="0 0 90 52" fill="none"><path d="M4 46Q35 8 27 30C18 54 62 14 43 35Q38 42 51 39" stroke="#b4a6cf" stroke-width="3" stroke-linecap="round"/><g stroke="#9582b9" stroke-width="2.6" stroke-linejoin="round"><path d="m54 38 3-12L78 5q3-3 6 0l3 3q3 3 0 6L66 35Z" fill="#e2d7ff"/><path d="m54 38 3-12 9 9Z" fill="#ffe5bd"/><path d="m74 9 9 9M57 26l9 9m-5-4 17-17"/></g></svg>
+          ลองขีดเขียนตรงนี้
+        </div>
+      </div>
+      <div class="tools">
+        <div id="inks" role="group" aria-label="สีปากกา"></div>
+        <div class="pens" role="group" aria-label="เครื่องมือวาดรูป">
+          <button id="size" aria-label="เปลี่ยนขนาดเส้น" title="เปลี่ยนขนาดเส้น"><b></b><span>⌄</span></button>
+          <button id="rub" aria-label="ยางลบ" aria-pressed="false" title="ยางลบ"><svg viewBox="0 0 24 24"><path d="m3 13 10-10q1-1 2 0l6 6q1 1 0 2L11 21H9l-6-6q-1-1 0-2ZM8 8l8 8m-6 5h11"/></svg></button>
+          <button id="undo" aria-label="ย้อนกลับ" title="ย้อนกลับ" disabled><svg viewBox="0 0 24 24"><path d="M9 5 3 11l6 6M4 11h10q7 0 7 8"/></svg></button>
+          <button id="clear" aria-label="ล้างภาพ" title="ล้างภาพ" disabled><svg viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg></button>
+        </div>
+      </div>
+      <div class="enter-row">
+        <button id="save" title="ดาวน์โหลดภาพ PNG" disabled><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v6h16v-6"/></svg>เก็บรูปไว้</button>
+        <button id="enter" class="btn primary">ไปเจอกัน<svg><use href="#arrow"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+<div id="site" hidden>
+<a href="#home" class="skip">ข้ามไปยังเนื้อหา</a>
+<header>
+  <div class="wrap top">
+    <a class="brand" href="#home"><img src="assets/cat.svg" alt="" width="42" height="35"><span data-name></span></a>
+    <nav id="nav" aria-label="เมนูหลัก">
+      <a href="#home" aria-current="location">หน้าแรก</a><a href="#about">รู้จัก<span data-nickname></span></a><a href="#projects">ผลงาน</a>
+    </nav>
+    <div class="actions">
+      <button class="theme" aria-label="โหมดกลางคืน" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 1h7v2h-3v7h2v2h2v1h6v4h-2v3h-3v2H6v-2H4v-2H2V7h2V4h2V3h2zm0 4v2H6v2H4v7h2v2h2v2h7v-2h3v-2h-4v-2h-2v-2h-2V5Z"/><path fill="currentColor" d="M18 2h2v3h3v2h-3v3h-2V7h-3V5h3Z"/></svg></button>
+      <a class="btn small" href="#contact" hidden><svg><use href="#mail"/></svg>ติดต่อฉัน</a>
+      <button id="menu" aria-label="เมนูหลัก" aria-controls="nav" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+<main>
+  <section id="home">
+    <div class="sky">
+      <canvas id="desk-motion" width="984" height="540" aria-hidden="true" hidden></canvas>
+      <svg id="monitor" viewBox="0 0 2024 777" preserveAspectRatio="none" role="img" aria-label="ภาพที่คุณวาดบนจอคอมพิวเตอร์">
+        <defs>
+          <!-- Follow the curved inner bezel in the original sunset.png coordinate system. -->
+          <clipPath id="glass">
+            <path d="M1378 273 Q1475 269 1577 274 Q1596 275 1593 297 L1585 376 L1573 459 Q1572 474 1560 474 Q1443 473 1354 466 Q1339 465 1341 448 Q1344 379 1360 290 Q1363 274 1378 273Z"/>
+          </clipPath>
+          <radialGradient id="shade" r="65%">
+            <stop offset="60%" stop-color="#67398e" stop-opacity="0"/>
+            <stop offset="100%" stop-color="#67398e" stop-opacity=".19"/>
+          </radialGradient>
+        </defs>
+        <g clip-path="url(#glass)">
+          <rect x="1336" y="265" width="268" height="220" fill="white"/>
+          <image id="screen" width="220" height="178" transform="matrix(1 .018 -.11 1 1370 282)" preserveAspectRatio="xMidYMid meet"/>
+          <rect x="1336" y="265" width="268" height="220" fill="url(#shade)"/>
+        </g>
+      </svg>
+    </div>
+    <div class="wrap hero">
+      <div class="hello">ขอบคุณที่วาดรูปให้นะ <svg><use href="#heart"/></svg></div>
+      <h1>I'm <span data-name></span><span class="cursor" aria-hidden="true"></span></h1>
+      <p class="greeting"></p>
+      <p class="intro"></p>
+      <div class="buttons"><a class="btn primary" href="#about">มารู้จักกัน<svg><use href="#arrow"/></svg></a>
+      <button class="btn" id="edit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 21 1-6L17 2l5 5-13 13-6 1Zm10-15 5 5M4 15l5 5"/></svg>วาดอีกครั้ง</button></div>
+    </div>
+  </section>
+  <section id="about">
+    <div class="wrap details">
+      <h2 class="about-title"><img src="assets/cat.svg" alt="">About Me</h2>
+      <div class="portrait-frame">
+        <img id="portrait" width="1254" height="1254" alt="">
+        <svg aria-hidden="true"><use href="#heart"/></svg>
+      </div>
+      <div class="profile-body">
+        <p class="names">เราชื่อ <strong id="full-name"></strong> <span>เรียกเราว่า <strong data-nickname></strong> ก็ได้</span></p>
+        <h3 id="likes-title"><svg aria-hidden="true"><use href="#heart"/></svg>เวลาว่างเราชอบ...</h3>
+        <ul id="likes" aria-labelledby="likes-title">
+          <li><a href="#games"><svg id="gamepad" viewBox="0 0 28 24" aria-hidden="true"><path d="M4 5h5V3h10v2h5v4h2v12h-6v-2h-2v-3h-8v3H8v2H2V9h2Z" fill="#b9a1ff" stroke="#302144" stroke-width="2"/><path fill="#302144" d="M7 7h2v3h3v2H9v3H7v-3H4v-2h3z"/><path fill="#ff596c" d="M20 7h3v3h-3z"/><path fill="#ffec87" d="M16 11h3v3h-3z"/></svg>เล่นเกม<svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1-6L17 2l5 5L9 20Z" fill="#ffce5e" stroke="#302144" stroke-width="2" stroke-linejoin="round"/><path d="m14 5 3-3 5 5-3 3z" fill="#ff92ad" stroke="#302144" stroke-width="1.6"/><path d="m4 15 5 5-6 1z" fill="#ffead5" stroke="#302144" stroke-width="1.6"/></svg>วาดรูป</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h15v20H5L3 20V4Z" fill="#ffacc9" stroke="#302144" stroke-width="2"/><path d="M7 3v14M4 18h16" stroke="#302144" stroke-width="1.6"/><path d="M5 20h14" stroke="#fff" stroke-width="2"/><path d="M10 6h7v4h-7z" fill="#fff9e9"/></svg>เขียนนิยาย</li>
+        </ul>
+        <h3 id="skills-title">
+          <svg viewBox="0 0 20 22" aria-hidden="true"><path fill="#ffce53" stroke="#302144" stroke-width="1.6" stroke-linejoin="round" d="M9 1h8l-5 8h6L5 21l3-9H2Z"/></svg>
+          สิ่งที่เราถนัด
+        </h3>
+        <ul id="skills" aria-labelledby="skills-title"></ul>
+      </div>
+      <div id="contact" hidden><h2><svg><use href="#heart"/></svg>Contact</h2>
+        <p>แวะมาทักทายกันได้ที่</p>
+        <a class="handle" data-git target="_blank" rel="noopener" hidden><svg><use href="#github"/></svg><span></span><svg><use href="#out"/></svg></a>
+        <a class="handle" id="email" hidden><svg><use href="#mail"/></svg><span></span></a>
+      </div>
+    </div>
+    <section id="games" class="wrap" aria-labelledby="games-title">
+      <div class="row">
+        <h3 id="games-title"><svg viewBox="0 0 28 24" aria-hidden="true"><use href="#gamepad" width="28" height="24"/></svg>เกมที่ชอบเล่น</h3>
+        <span class="game-hint">กดโลโก้เพื่อดูหน้าเกม <svg aria-hidden="true"><use href="#out"/></svg></span>
+      </div>
+      <ul id="game-list"></ul>
+    </section>
+  </section>
+  <section id="projects" class="wrap block">
+    <div class="row"><h2><svg><use href="#folder"/></svg>My Gallery</h2><span class="note">เลือกหมวดเพื่อดูผลงาน</span></div>
+    <div class="cards"></div>
+  </section>
+</main>
+<footer class="wrap"><span>© <span id="year"></span> <span data-name></span></span><a href="#home">กลับด้านบน <svg><use href="#arrow"/></svg></a></footer>
+<dialog aria-labelledby="demo-title">
+  <div class="bar"><strong id="demo-title"></strong><button aria-label="ปิดหน้าต่าง" class="close">×</button></div>
+  <div id="sections" role="group" aria-label="เลือกงานอดิเรก" hidden></div>
+  <div id="demo"></div>
+  <article id="writing" hidden>
+    <div class="writing-image"><img alt="" draggable="false"></div>
+    <div class="writing-copy">
+      <h3></h3>
+      <ul></ul>
+      <p></p>
+      <a target="_blank" rel="noopener" aria-label="เปิดภาพหน้าจอขนาดจริงในแท็บใหม่">ดูภาพหน้าจอเต็ม <svg aria-hidden="true"><use href="#out"/></svg></a>
+    </div>
+  </article>
+  <div id="album" hidden>
+    <div class="row album-tools">
+      <div id="years" role="group" aria-label="เลือกปี"></div>
+      <div class="media-actions">
+        <button id="motion" hidden></button>
+        <a id="full-image" target="_blank" rel="noopener" aria-label="เปิดภาพขนาดจริงในแท็บใหม่"><span>ดูภาพเต็ม</span> <svg aria-hidden="true"><use href="#out"/></svg></a>
+      </div>
+    </div>
+    <img id="artwork" draggable="false" alt="">
+    <div class="row album-controls">
+      <button id="prev" aria-label="ภาพก่อนหน้า"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      <div aria-live="polite" aria-atomic="true"><strong id="photo-title"></strong><span id="position"></span></div>
+      <button id="next" aria-label="ภาพถัดไป"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    </div>
+    <div id="thumbs" role="group" aria-label="เลือกภาพ"></div>
+  </div>
+</dialog>
+</div>
+</body>
+</html>
