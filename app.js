@@ -113,6 +113,54 @@ gallery.addEventListener("click",e=>{
 function preview(item,photo){
   return item.folder + (photo.still || photo.file.replace(/\.\w+$/, ".webp"));
 }
+function viewUrl(full){
+  return full.replace(/^assets\//,"assets/view/").replace(/\.\w+$/,".view.webp");
+}
+// Keep just the current view and its neighbors warm. Each click supersedes
+// earlier decodes, including when the visitor changes albums mid-download.
+const views=new Map();
+let activeView=null;
+function resetViews(){
+  activeView=null;
+  views.clear();
+}
+gallery.addEventListener("close",resetViews);
+function loadView(url,priority){
+  let image=views.get(url);
+  if(!image){
+    image=new Image();
+    image.fetchPriority=priority;
+    image.src=url;
+    views.set(url,image);
+  }else if(priority==="high")image.fetchPriority=priority;
+  return image;
+}
+function displayView(artwork,full,thumb,neighbors){
+  const url=viewUrl(full);
+  for(const key of views.keys()){
+    if(key!==url && !neighbors.includes(key))views.delete(key);
+  }
+  const image=loadView(url,"high");
+  const request=activeView={};
+  // A single density candidate overrides src, which stays as the original fallback.
+  artwork.srcset=image.complete && image.naturalWidth ? url : thumb;
+  artwork.src=full;
+  image.decode().then(()=>{
+    if(activeView!==request)return;
+    artwork.srcset=url;
+    if(navigator.connection?.saveData)return;
+    for(const next of neighbors)loadView(next,"low");
+  },()=>{
+    if(activeView!==request)return;
+    views.delete(url);
+    artwork.removeAttribute("srcset");
+  });
+}
+function setCover(img,full){
+  img.onerror=()=>{img.onerror=null;img.removeAttribute("srcset")};
+  img.srcset=viewUrl(full);
+  img.src=full;
+}
 function albumCount(item){
   const mixed=item.photos.some(photo=>photo.still);
   return item.photos.length+choose(mixed?" ชิ้น":" ภาพ",mixed?" works":" images");
@@ -140,15 +188,21 @@ function showAlbum(item,section){
     const full=item.folder+photo.file;
     motion.hidden=!photo.still;
     if(photo.still){
+      resetViews();
       playing=!matchMedia("(prefers-reduced-motion: reduce)").matches;
       function renderMotion(){
         artwork.src=playing?full:preview(item,photo);
+        artwork.removeAttribute("srcset");
         labelMotion();
       }
       motion.onclick=()=>{playing=!playing;renderMotion()};
       renderMotion();
     }else{
-      artwork.src=full;
+      const neighbors=[current+1,current-1]
+        .map(i=>photos[section?i:(i+photos.length)%photos.length])
+        .filter(p=>p && p!==photo && !p.still)
+        .map(p=>viewUrl(item.folder+p.file));
+      displayView(artwork,full,preview(item,photo),neighbors);
     }
     $("#full-image").href=full;
     labelPhoto();
@@ -237,7 +291,7 @@ function showWriting(item){
   const panel=$("#writing");
   panel.className=item.writing;
   const image=panel.querySelector("img");
-  if(image.getAttribute("src")!==item.screenshot)image.src=item.screenshot;
+  if(image.getAttribute("src")!==item.screenshot)setCover(image,item.screenshot);
   image.alt=t(item.alt);
   panel.querySelector("a").href=item.screenshot;
   panel.querySelector("h3").textContent=t(item.credit);
@@ -291,6 +345,7 @@ function samplePrefix(item){
   return item.sample?choose("ตัวอย่างจาก AI · ","AI sample · "):"";
 }
 function renderWork(item,section){
+  resetViews();
   gallery.scrollTop=0;
   gallery.classList.remove("by-type");
   let labelContent;
@@ -365,7 +420,7 @@ for(const item of items){
       const img=new Image();
       img.loading="lazy";
       img.alt="";
-      img.src=part.image;
+      setCover(img,part.image);
       frame.append(img);
       cover.append(frame);
     }
