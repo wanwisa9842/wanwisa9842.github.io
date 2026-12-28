@@ -8,6 +8,21 @@ const profile = {
   fullName: "นางสาววรรณวิสา ระย้าย้อย",
   nickname: "ดรีม",
   portrait: "assets/portrait.png",
+  inspiration: {
+    title: "สไตล์งานที่ชอบ",
+    category: "ภาพอ้างอิง",
+    folder: "assets/inspiration/",
+    photos: [
+      {file:"pastel-castle.jpg",strip:"color",alt:"ปราสาทพาสเทลบนท้องฟ้าสีม่วง"},
+      {file:"duel.jpg",strip:"color",alt:"แสงสีทองกลางการปะทะของคู่ต่อสู้"},
+      {file:"escape.jpg",strip:"story",alt:"คุกกี้วิ่งหนีพร้อมเพชรสีฟ้า"},
+      {file:"pixel-heroes.jpg",strip:"story",alt:"ตัวละครพิกเซลล้อมรอบผู้เล่น"},
+      {file:"journey.jpg",strip:"story",alt:"บอลลูนกระต่ายพาผจญภัยข้ามฉาก"},
+      {file:"battle.jpg",strip:"layout",alt:"คู่ต่อสู้พุ่งออกจากจอมือถือ"},
+      {file:"pinball.jpg",strip:"layout",alt:"แนวดาบโค้งรับกับจอเกมที่วางเอียง"},
+      {file:"wizard.jpg",strip:"layout",alt:"นักเวทกับกระดานเกมในกรอบเฉียง"}
+    ]
+  },
   games: [
     {name: "Northgard", logo: "northgard", url: "https://store.steampowered.com/app/466560/", colors: ["#375773","#16263f"]},
     {name: "Valheim", logo: "valheim", url: "https://store.steampowered.com/app/892970/", colors: ["#394257","#151927"]},

@@ -50,6 +50,19 @@ for (const skill of profile.skills) {
   li.append(icon,title,task);
   $("#skills").append(li);
 }
+profile.inspiration.photos.forEach((photo,index)=>{
+  const button=document.createElement("button");
+  button.type="button";
+  button.setAttribute("aria-haspopup","dialog");
+  const img=new Image();
+  img.alt=photo.alt;
+  img.draggable=false;
+  img.loading="lazy";
+  img.src=preview(profile.inspiration,photo);
+  button.append(img);
+  button.onclick=()=>showWork(profile.inspiration,index);
+  $("#"+photo.strip+"-refs").append(button);
+});
 for (const game of profile.games) {
   const item = document.createElement("li");
   const link = document.createElement("a");
@@ -128,6 +141,7 @@ function preview(item,photo){
   return item.folder + (photo.still || photo.file.replace(/(?:\.full)?\.\w+$/, ".webp"));
 }
 function viewUrl(full){
+  if(full.startsWith(profile.inspiration.folder))return full;
   return full.replace(/^assets\//,"assets/view/").replace(/(?:\.full)?\.\w+$/,".view.webp");
 }
 // Keep just the current view and its neighbors warm. Each click supersedes
@@ -179,7 +193,7 @@ function albumCount(item){
   const mixed=item.photos.some(photo=>photo.still);
   return item.photos.length+choose(mixed?" ชิ้น":" ภาพ",mixed?" works":" images");
 }
-function showAlbum(item,section){
+function showAlbum(item,section,initial){
   const filters=$("#years"), thumbs=$("#thumbs"), artwork=$("#artwork"), motion=$("#motion");
   const groupOf=photo=>photo.group || photo.file.match(/^(\d{4})\//)?.[1] || item.category;
   const byType=Boolean(item.photos[0].group);
@@ -243,7 +257,7 @@ function showAlbum(item,section){
       button.onclick=()=>select(i);
       thumbs.append(button);
     });
-    select(last?photos.length-1:0);
+    select(last?photos.length-1:initial);
   }
   filters.replaceChildren();
   const groups=[...new Set(item.photos.map(groupOf))];
@@ -323,7 +337,7 @@ function showWriting(item){
     tags.append(tag);
   }
 }
-function showWork(item){
+function showWork(item,initial=0){
   const sections=$("#sections");
   sections.replaceChildren();
   sections.hidden=!item.sections;
@@ -354,14 +368,18 @@ function showWork(item){
       sections.append(button);
     }
     openPart(0);
-  }else renderWork(item);
+  }else renderWork(item,null,initial);
   gallery.showModal();
+  if(initial){
+    const thumbs=$("#thumbs"), active=thumbs.children[initial];
+    thumbs.scrollLeft=active.offsetLeft-(thumbs.clientWidth-active.offsetWidth)/2;
+  }
   gallery.scrollTop=0;
 }
 function samplePrefix(item){
   return item.sample?choose("ตัวอย่างจาก AI · ","AI sample · "):"";
 }
-function renderWork(item,section){
+function renderWork(item,section,initial=0){
   resetViews();
   gallery.scrollTop=0;
   gallery.classList.remove("by-type");
@@ -398,7 +416,7 @@ function renderWork(item,section){
     return;
   }
   if(album){
-    labelContent=showAlbum(item,section);
+    labelContent=showAlbum(item,section,initial);
     relabelWork();
     if(!section?.last)$("#thumbs").scrollLeft=0;
     return;
