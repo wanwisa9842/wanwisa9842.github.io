@@ -33,19 +33,24 @@ const profile = {
       role: "Junior Marketing Artist",
       company: "บริษัท GAMEINDY จำกัด",
       period: "ปัจจุบัน",
-      linkLabel: "ดูงานแบนเนอร์",
-      summary: "ออกแบบแบนเนอร์โปรโมตเกม กิจกรรม และโปรโมชันในเกม",
-      title: "แบนเนอร์ · 2025–ปัจจุบัน",
+      linkLabel: "ดูผลงานที่ GAMEINDY",
+      summary: "ออกแบบแบนเนอร์เกม สื่อโปรโมตนิยายและเทศกาล รวมถึงป้ายบริษัท",
+      title: "แบนเนอร์และป้าย · 2025–ปัจจุบัน",
       folder: "assets/banners/",
       photos: [
         {file:"2026/mothers-day.png", alt:"สลาฟ · กิจกรรมแจกคุกกี้วันแม่"},
+        {file:"2026/buzzde-songkran.full.webp", alt:"BuzzDe · ภาพโปรโมตเทศกาลสงกรานต์"},
         {file:"2026/buzzde.png", alt:"เปิดรับสมัคร BuzzDe Creator Contest"},
         {file:"2026/vryse.png", alt:"VRYSE · ห้ามเผลอใจ"},
         {file:"2026/the-last-debut.jpg", alt:"The Last Debut · บัตรเชิญร่วมงาน"},
         {file:"2026/wishlist.jpg", alt:"MRO × The Last Debut · Wishlist แจกโชค"},
         {file:"2026/chess.jpg", alt:"หมากรุกสากลบนมือถือ"},
         {file:"2026/battle-pass.png", alt:"สลาฟ · Battle Pass งานเลี้ยงมื้อค่ำ"},
-        {file:"2026/dummy-store.png", alt:"ดัมมี่ · โปรพิเศษสำหรับผู้ติดตามเพจ"}
+        {file:"2026/dummy-store.png", alt:"ดัมมี่ · โปรพิเศษสำหรับผู้ติดตามเพจ"},
+        {file:"2025/buzzde-christmas.full.webp", alt:"BuzzDe · ภาพโปรโมตวันคริสต์มาส"},
+        {file:"2025/buzzde-teaser.full.webp", alt:"BuzzDe · ทีเซอร์นางร้ายหลงยุคมาพบจิตแพทย์"},
+        {file:"2025/buzzde-announcement.full.webp", alt:"BuzzDe · แบนเนอร์ประกาศสำคัญ"},
+        {file:"2025/company-sign.full.webp", alt:"GAMEINDY และ Debuz · ออกแบบป้ายบริษัท"}
       ]
     },
     {

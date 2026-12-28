@@ -125,10 +125,10 @@ gallery.addEventListener("click",e=>{
   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)gallery.close();
 });
 function preview(item,photo){
-  return item.folder + (photo.still || photo.file.replace(/\.\w+$/, ".webp"));
+  return item.folder + (photo.still || photo.file.replace(/(?:\.full)?\.\w+$/, ".webp"));
 }
 function viewUrl(full){
-  return full.replace(/^assets\//,"assets/view/").replace(/\.\w+$/,".view.webp");
+  return full.replace(/^assets\//,"assets/view/").replace(/(?:\.full)?\.\w+$/,".view.webp");
 }
 // Keep just the current view and its neighbors warm. Each click supersedes
 // earlier decodes, including when the visitor changes albums mid-download.
@@ -222,7 +222,10 @@ function showAlbum(item,section){
     labelPhoto();
     const active=thumbs.children[current];
     for(const button of thumbs.children) button.setAttribute("aria-pressed",button===active);
-    thumbs.scrollLeft=active.offsetLeft+(active.offsetWidth-thumbs.clientWidth)/2;
+    // Keep visible thumbnails still so a second tap lands on the same photo.
+    const left=active.offsetLeft-4, right=active.offsetLeft+active.offsetWidth+4;
+    if(left<thumbs.scrollLeft)thumbs.scrollLeft=left;
+    else if(right>thumbs.scrollLeft+thumbs.clientWidth)thumbs.scrollLeft=right-thumbs.clientWidth;
     if (thumbs.contains(document.activeElement)) active.focus({preventScroll:true});
   }
   function display(choices,filter,last=false){
