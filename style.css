@@ -111,7 +111,7 @@ h2 svg,h2 img{width:1em;height:1em}
 .read-count svg{width:1.25em;height:1em}
 .caption{width:100%;padding:20px 22px 23px;overflow-wrap:anywhere}
 .caption strong{font:700 22px/1.5 Thai,sans-serif}
-.caption span{display:block;margin-top:6px;color:var(--muted);font-size:16px}
+.caption span{display:block;margin-top:6px;color:var(--muted);font-size:16px;white-space:pre-line}
 #about{background:var(--pale);border-bottom:var(--edge)}
 .details{display:grid;grid-template-columns:38% minmax(0,1fr);column-gap:8%;align-content:center;padding-block:clamp(58px,5.2vw,92px)}
 .about-title{grid-column:2;align-self:end}
@@ -120,12 +120,25 @@ h2 svg,h2 img{width:1em;height:1em}
 .portrait-frame svg{position:absolute;right:-4%;bottom:3%;width:16%;height:16%;transform:rotate(12deg);filter:drop-shadow(2px 3px 0 white)}
 #portrait{display:block;width:100%;height:auto;border-radius:9px}
 .profile-body{grid-column:2;align-self:start}
-.details .names{font-size:clamp(18px,1.38vw,23px);margin:18px 0 24px;text-wrap:balance}
-.names strong{color:var(--purple);white-space:nowrap}
-.names span{display:inline-block}
-.profile-body h3{display:flex;align-items:center;gap:10px;font:700 22px/1.4 Thai,sans-serif}
-.profile-body h3 svg{width:23px;height:24px}
-#likes{list-style:none;padding:0 0 24px;display:flex;gap:12px 26px;flex-wrap:wrap;margin:12px 0 22px;border-bottom:2px dashed #9176bc70}
+.details .names{font-size:clamp(18px,1.5vw,24px);margin:12px 0 24px;text-wrap:balance;font-weight:600}
+.names strong{color:var(--purple)}
+.details h3{display:flex;align-items:center;gap:10px;font:700 22px/1.4 Thai,sans-serif}
+.details h3 svg{width:23px;height:24px}
+#experience{list-style:none;padding:0;margin:18px 0 0}
+#experience li{position:relative;padding-left:28px}
+#experience li:not(:last-child){padding-bottom:20px}
+#experience li:not(:last-child)::before{content:"";position:absolute;top:13px;bottom:-13px;left:6px;border-left:2px dashed #9973c5}
+#experience li::after{content:"";position:absolute;top:6px;left:0;width:10px;height:10px;background:#ffe18c;border:var(--edge);border-radius:3px}
+#experience li:first-child::after{background:#ff74ae}
+.job{display:flex;align-items:center;flex-wrap:wrap;gap:3px 14px;font:700 clamp(18px,1.42vw,22px)/1.45 Space,Thai,sans-serif}
+.job span{color:var(--purple);font:700 15px Thai,sans-serif}
+.company{font-weight:600;margin-top:2px}
+#experience p,.details .pastimes{margin:3px 0;color:var(--muted);line-height:1.6;font-size:16px;text-wrap:pretty}
+.more-work{display:inline-flex;align-items:center;gap:5px;color:var(--purple);font-size:16px;font-weight:700;padding:4px 0}
+.more-work svg{width:17px;height:17px}
+.more-work:hover{text-decoration:underline;text-underline-offset:4px}
+.profile-extras{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8%;border-top:2px dashed #9176bc70;margin-top:clamp(32px,3.2vw,58px);padding-top:clamp(28px,3vw,46px)}
+#likes{list-style:none;padding:0;display:flex;gap:12px 26px;flex-wrap:wrap;margin:14px 0 12px}
 #likes li{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:600}
 #likes svg{width:28px;height:26px}
 #likes a{display:flex;align-items:center;gap:7px;color:var(--purple)}
@@ -338,6 +351,9 @@ h1{font-size:12.7vw;margin:20px 0 9px;max-width:100%}
 .about-title,.portrait-frame,.profile-body{grid-column:1;grid-row:auto}
 .portrait-frame{width:min(83%,320px);padding:8px;margin-block:4px 6px}
 .details .names{margin-top:0}
+.profile-extras{grid-template-columns:1fr;gap:26px;margin-top:0;padding-top:24px}
+#experience li{padding-left:22px}
+.job{column-gap:9px}
 #likes{gap:8px 14px}#likes li{font-size:16px;gap:6px}#likes svg{width:22px}
 #skills li{column-gap:12px}
 #skills img{width:36px;height:36px}

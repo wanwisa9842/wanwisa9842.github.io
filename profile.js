@@ -5,7 +5,7 @@ const profile = {
   email: "", // เว้นว่างไว้ถ้ายังไม่ต้องการเผยแพร่อีเมล
   greeting: "หวัดดี เราดรีม!",
   intro: "เห็นรูปบนจอใต้เจ้าแมวส้มไหม? ฝีมือคุณเลยนะ!",
-  fullName: "วรรณวิสา ระย้าย้อย",
+  fullName: "นางสาววรรณวิสา ระย้าย้อย",
   nickname: "ดรีม",
   portrait: "assets/portrait.png",
   games: [
@@ -24,12 +24,17 @@ const profile = {
   skills: [
     {program: "CLIP STUDIO PAINT", icon: "assets/clipstudio.png", task: "วาดภาพประกอบและออกแบบตัวละคร 2D"},
     {program: "Live2D Cubism", icon: "assets/cubism.png", task: "ทำให้ตัวละครและมาสคอตขยับได้"},
-    {program: "Adobe Photoshop", icon: "assets/photoshop.png", task: "ออกแบบกราฟิกและรีทัชภาพ"}
+    {program: "Adobe Photoshop", icon: "assets/photoshop.png", task: "ออกแบบแบนเนอร์และรีทัชภาพ"}
   ],
   // เมื่อเพิ่มผลงานจริง ตัวอย่างในหมวดเดียวกันจะถูกซ่อน
   projects: [
     {
       category: "งานปัจจุบัน",
+      role: "Junior Marketing Artist",
+      company: "บริษัท GAMEINDY จำกัด",
+      period: "ปัจจุบัน",
+      linkLabel: "ดูงานแบนเนอร์",
+      summary: "ออกแบบแบนเนอร์โปรโมตเกม กิจกรรม และโปรโมชันในเกม",
       title: "แบนเนอร์ · 2025–ปัจจุบัน",
       folder: "assets/banners/",
       photos: [
@@ -45,7 +50,12 @@ const profile = {
     },
     {
       category: "งานที่เคยทำ",
-      title: "Illustrator · 2024–2025",
+      role: "Junior Illustrator",
+      company: "ANIMAGIC Studio",
+      period: "1 ปี",
+      linkLabel: "ดูภาพประกอบ",
+      summary: "วาดภาพประกอบสำหรับแอนิเมติกโฆษณาสินค้า",
+      title: "ภาพประกอบ · 2024–2025",
       folder: "assets/illustrator/",
       photos: [
         {file:"2024/0108_D02.jpg", alt:"แต่งหน้าขนมด้วยราสป์เบอร์รีในครัว"},

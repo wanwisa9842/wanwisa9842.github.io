@@ -1,6 +1,6 @@
 // Thai is the source copy in index.html, profile.js and the drawing tools.
 const translations = {
-  "วาดสักรูป แล้วมารู้จักดรีม คนชอบเล่นเกม วาดรูป และเขียนนิยาย": "Draw a little something and meet Dream, an illustrator, gamer and novelist.",
+  "พอร์ตของดรีม วรรณวิสา รวมงานออกแบบแบนเนอร์เกม ภาพประกอบโฆษณา ตัวละคร Live2D และงานเขียน": "Dream’s portfolio of game banners, advertising illustrations, Live2D characters and writing.",
   "วาดสักรูป": "Draw something!",
   "วาดอะไรก็ได้ แล้วมาดูกันว่ารูปของคุณจะไปอยู่ตรงไหน": "Draw anything, then see where it ends up.",
   "ลองขีดเขียนตรงนี้": "Doodle here",
@@ -20,15 +20,22 @@ const translations = {
   "หวัดดี เราดรีม!": "Hi, I’m Dream!",
   "เห็นรูปบนจอใต้เจ้าแมวส้มไหม? ฝีมือคุณเลยนะ!": "See the picture on the screen under the orange cat? You drew that!",
   "มารู้จักกัน": "About me", "วาดอีกครั้ง": "Draw again",
-  "เราชื่อ": "I’m", "วรรณวิสา ระย้าย้อย": "Wanwisa.",
-  "เรียกเราว่า": "You can call me", "ก็ได้": ".",
+  "นางสาววรรณวิสา ระย้าย้อย": "Wanwisa",
+  "ประสบการณ์ทำงาน": "Work experience",
+  "บริษัท GAMEINDY จำกัด": "GAMEINDY Co., Ltd.",
+  "ปัจจุบัน": "Present", "1 ปี": "1 year",
+  "ออกแบบแบนเนอร์โปรโมตเกม กิจกรรม และโปรโมชันในเกม": "I design banners for games, in-game events and special offers.",
+  "วาดภาพประกอบสำหรับแอนิเมติกโฆษณาสินค้า": "I illustrated animatics for product commercials.",
+  "ดูงานแบนเนอร์": "View banners", "ดูภาพประกอบ": "View illustrations",
+  "ดูงานอดิเรก": "Explore my hobbies",
+  "เราชอบออกแบบตัวละครและทำโมเดล Live2D ส่วนงานเขียนมีทั้งนิยายเรื่อง “ชายาขององค์ชายหน้าดำ” บน readAwrite และเนื้อเรื่องละคร AI ให้ช่อง MTD.Studio": "I design characters and create Live2D models. I also wrote The Dark-Faced Prince’s Consort on readAwrite and write stories for AI dramas on MTD.Studio.",
   "ดรีม กับแมวส้มพิกเซลบนไหล่": "Dream with a pixel art orange cat on her shoulder",
   "เวลาว่างเราชอบ...": "In my free time, I love…",
   "เล่นเกม": "Gaming", "วาดรูป": "Drawing", "เขียนนิยาย": "Writing novels",
   "สิ่งที่เราถนัด": "What I do",
   "วาดภาพประกอบและออกแบบตัวละคร 2D": "Illustration and 2D character design",
   "ทำให้ตัวละครและมาสคอตขยับได้": "Character and mascot animation",
-  "ออกแบบกราฟิกและรีทัชภาพ": "Graphic design and photo retouching",
+  "ออกแบบแบนเนอร์และรีทัชภาพ": "Banner design and photo retouching",
   "เกมที่ชอบเล่น": "My favorite games", "กดโลโก้เพื่อดูหน้าเกม": "Select a logo to visit the game page",
   "เลือกหมวดเพื่อดูผลงาน": "Choose a collection to explore", "กลับด้านบน": "Back to top",
   "ปิดหน้าต่าง": "Close gallery", "เลือกงานอดิเรก": "Explore hobbies",
@@ -41,6 +48,7 @@ const translations = {
   "ภาพก่อนหน้า": "Previous image", "ภาพถัดไป": "Next image", "เลือกภาพ": "Choose an image",
   "หยุดภาพ": "Pause", "เล่นภาพเคลื่อนไหว": "Play animation",
   "งานปัจจุบัน": "Current Work", "แบนเนอร์ · 2025–ปัจจุบัน": "Banners · 2025–Present",
+  "ภาพประกอบ · 2024–2025": "Illustrations · 2024–2025",
   "งานที่เคยทำ": "Previous Work", "งานอดิเรก": "Hobbies",
   "ภาพวาด": "Artwork", "นิยาย": "Novel", "ละคร AI": "AI Drama",
   "ภาพประกอบ": "Illustration", "พิกเซลอาร์ต": "Pixel Art",
@@ -108,7 +116,7 @@ document.addEventListener("DOMContentLoaded",()=>{
     const node=walker.currentNode,source=node.data,key=source.trim();
     if(Object.hasOwn(translations,key) && !node.parentElement.closest(".cards,#hint")){
       labels.push(()=>{
-        node.data=isEnglish()?(key==="ก็ได้"?".":source.replace(key,t(key))):source;
+        node.data=isEnglish()?source.replace(key,t(key)):source;
       });
     }
   }

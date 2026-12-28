@@ -9,6 +9,20 @@ all("[data-nickname]").forEach(el => el.textContent = profile.nickname);
 $("#portrait").src = profile.portrait;
 $("#portrait").alt = profile.nickname + " กับแมวส้มพิกเซลบนไหล่";
 $("#year").textContent = new Date().getFullYear();
+for(const project of profile.projects){
+  if(project.role){
+    const row=document.createElement("li");
+    row.innerHTML='<div class="job"><strong></strong><span></span></div><div class="company"></div><p></p><button type="button" class="more-work" aria-haspopup="dialog"><span></span><svg aria-hidden="true"><use href="#out"/></svg></button>';
+    row.querySelector("strong").textContent=project.role;
+    row.querySelector(".job span").textContent=project.period;
+    row.querySelector(".company").textContent=project.company;
+    row.querySelector("p").textContent=project.summary;
+    row.querySelector("button span").textContent=project.linkLabel;
+    row.querySelector("button").onclick=()=>showWork(project);
+    $("#experience").append(row);
+  }
+  if(project.sections)$("#hobby-link").onclick=()=>showWork(project);
+}
 if (profile.github || profile.email) {
   $("#contact").hidden = false;
   $('a[href="#contact"]').hidden = false;
@@ -443,6 +457,6 @@ function labelCards(){
     card.querySelector("strong").textContent=t(item.category||item.title);
     card.querySelector(".caption span").textContent=item.sections
       ?item.sections.map(part=>t(part.category)).join(" · ")
-      :samplePrefix(item)+t(item.category?item.title:item.description||"");
+      :samplePrefix(item)+(item.company?t(item.company)+"\n":"")+t(item.category?item.title:item.description||"");
   });
 }

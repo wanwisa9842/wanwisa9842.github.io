@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#fffaf6">
   <title>Wanwisa · Portfolio</title>
-  <meta name="description" content="วาดสักรูป แล้วมารู้จักดรีม คนชอบเล่นเกม วาดรูป และเขียนนิยาย">
+  <meta name="description" content="พอร์ตของดรีม วรรณวิสา รวมงานออกแบบแบนเนอร์เกม ภาพประกอบโฆษณา ตัวละคร Live2D และงานเขียน">
   <link rel="icon" href="assets/cat.svg">
   <link rel="preload" as="image" href="assets/meadow.png">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="profile.js"></script>
-  <script defer src="language.js"></script>
-  <script defer src="app.js?v=2"></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script defer src="profile.js?v=3"></script>
+  <script defer src="language.js?v=3"></script>
+  <script defer src="app.js?v=3"></script>
   <link rel="stylesheet" href="sketch.css">
   <script defer src="sketch.js"></script>
   <script defer src="pencil.js"></script>
@@ -114,18 +114,28 @@
         <svg aria-hidden="true"><use href="#heart"/></svg>
       </div>
       <div class="profile-body">
-        <p class="names">เราชื่อ <strong id="full-name"></strong> <span>เรียกเราว่า <strong data-nickname></strong> ก็ได้</span></p>
+        <p class="names"><strong id="full-name"></strong> (<span data-nickname></span>)</p>
+        <h3 id="work-title"><svg aria-hidden="true"><use href="#folder"/></svg>ประสบการณ์ทำงาน</h3>
+        <ol id="experience" aria-labelledby="work-title"></ol>
+      </div>
+      <div class="profile-extras">
+      <div>
         <h3 id="likes-title"><svg aria-hidden="true"><use href="#heart"/></svg>เวลาว่างเราชอบ...</h3>
         <ul id="likes" aria-labelledby="likes-title">
           <li><a href="#games"><svg id="gamepad" viewBox="0 0 28 24" aria-hidden="true"><path d="M4 5h5V3h10v2h5v4h2v12h-6v-2h-2v-3h-8v3H8v2H2V9h2Z" fill="#b9a1ff" stroke="#302144" stroke-width="2"/><path fill="#302144" d="M7 7h2v3h3v2H9v3H7v-3H4v-2h3z"/><path fill="#ff596c" d="M20 7h3v3h-3z"/><path fill="#ffec87" d="M16 11h3v3h-3z"/></svg>เล่นเกม<svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1-6L17 2l5 5L9 20Z" fill="#ffce5e" stroke="#302144" stroke-width="2" stroke-linejoin="round"/><path d="m14 5 3-3 5 5-3 3z" fill="#ff92ad" stroke="#302144" stroke-width="1.6"/><path d="m4 15 5 5-6 1z" fill="#ffead5" stroke="#302144" stroke-width="1.6"/></svg>วาดรูป</li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h15v20H5L3 20V4Z" fill="#ffacc9" stroke="#302144" stroke-width="2"/><path d="M7 3v14M4 18h16" stroke="#302144" stroke-width="1.6"/><path d="M5 20h14" stroke="#fff" stroke-width="2"/><path d="M10 6h7v4h-7z" fill="#fff9e9"/></svg>เขียนนิยาย</li>
         </ul>
+        <p class="pastimes">เราชอบออกแบบตัวละครและทำโมเดล Live2D ส่วนงานเขียนมีทั้งนิยายเรื่อง “ชายาขององค์ชายหน้าดำ” บน readAwrite และเนื้อเรื่องละคร AI ให้ช่อง MTD.Studio</p>
+        <button class="more-work" id="hobby-link" aria-haspopup="dialog">ดูงานอดิเรก<svg aria-hidden="true"><use href="#out"/></svg></button>
+      </div>
+      <div>
         <h3 id="skills-title">
           <svg viewBox="0 0 20 22" aria-hidden="true"><path fill="#ffce53" stroke="#302144" stroke-width="1.6" stroke-linejoin="round" d="M9 1h8l-5 8h6L5 21l3-9H2Z"/></svg>
           สิ่งที่เราถนัด
         </h3>
         <ul id="skills" aria-labelledby="skills-title"></ul>
+      </div>
       </div>
       <div id="contact" hidden><h2><svg><use href="#heart"/></svg>Contact</h2>
         <p>แวะมาทักทายกันได้ที่</p>
